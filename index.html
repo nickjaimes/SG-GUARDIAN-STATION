@@ -1,0 +1,528 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="dark" />
+    <link rel="icon" href="data:," />
+    <title>SG GUARDIAN STATION</title>
+    <style>
+      * { box-sizing: border-box; }
+      html, body { margin: 0; padding: 0; }
+      body {
+        background-color: #081a3a;
+        color: #ffffff;
+        font-family: -apple-system, "Helvetica Neue", Helvetica, Arial, sans-serif;
+        padding: 18px 18px 30px 18px;
+        padding-bottom: 30px;
+        -webkit-text-size-adjust: 100%;
+      }
+      .wrap { max-width: 1100px; margin: 0 auto; }
+
+      /* ---------- Header with CSS shield ---------- */
+      .masthead {
+        display: flex;
+        align-items: center;
+        border-bottom: 4px solid #d9a92c;
+        padding-bottom: 14px;
+      }
+      .shield {
+        width: 64px;
+        height: 76px;
+        background-color: #d9a92c;
+        border: 4px solid #f4d97b;
+        border-radius: 12px 12px 32px 32px;
+        text-align: center;
+        margin-right: 18px;
+        flex-shrink: 0;
+      }
+      .shield span {
+        display: block;
+        color: #081a3a;
+        font-weight: bold;
+        font-size: 26px;
+        line-height: 68px;
+        letter-spacing: 1px;
+      }
+      .mast-title { font-size: 40px; font-weight: bold; letter-spacing: 2px; line-height: 1.1; color: #ffffff; }
+      .mast-sub { font-size: 22px; color: #f4d97b; margin-top: 4px; letter-spacing: 1px; }
+
+      /* ---------- Clock ---------- */
+      .clockbox { text-align: center; padding: 10px 0 4px 0; }
+      .clock {
+        font-size: 190px;
+        font-weight: bold;
+        line-height: 1.05;
+        letter-spacing: 2px;
+        color: #ffffff;
+      }
+      .clock .sec { font-size: 64px; color: #f4d97b; }
+      .date-en { font-size: 34px; margin-top: 6px; color: #ffffff; }
+      .date-ja { font-size: 28px; margin-top: 2px; color: #cdd9f2; }
+
+      /* ---------- Panels ---------- */
+      .panel {
+        background-color: #0e2a5c;
+        border: 3px solid #d9a92c;
+        border-radius: 16px;
+        padding: 20px 24px 24px 24px;
+        margin-top: 22px;
+      }
+      .panel h2 { margin: 0; font-size: 34px; letter-spacing: 2px; color: #f4d97b; }
+      .panel .h2-ja { font-size: 24px; color: #cdd9f2; margin-top: 2px; }
+
+      /* ---------- Weather ---------- */
+      .wx-main { display: flex; align-items: center; flex-wrap: wrap; }
+      .wx-temp { font-size: 150px; font-weight: bold; line-height: 1; color: #ffffff; margin-right: 28px; }
+      .wx-cond { font-size: 46px; font-weight: bold; color: #ffffff; line-height: 1.2; }
+      .wx-cond-ja { font-size: 32px; color: #cdd9f2; }
+      .wx-row { display: flex; flex-wrap: wrap; margin-top: 14px; }
+      .wx-cell { margin-right: 44px; margin-top: 8px; }
+      .wx-cell .lab { font-size: 22px; color: #f4d97b; letter-spacing: 1px; }
+      .wx-cell .val { font-size: 44px; font-weight: bold; color: #ffffff; }
+      .wx-note { font-size: 22px; color: #cdd9f2; margin-top: 14px; }
+      .wx-fail { font-size: 34px; font-weight: bold; color: #ffffff; padding: 18px 0 8px 0; }
+
+      /* ---------- Tsunami strip ---------- */
+      .tsunami { border-radius: 16px; margin-top: 22px; padding: 22px 24px; text-align: center; border: 3px solid #ffffff; }
+      .tsunami.calm { background-color: #14632f; border-color: #2f9e57; }
+      .tsunami.warn { background-color: #a31212; border-color: #ff6b5e; }
+      .tsunami.unknown { background-color: #33415e; border-color: #8fa3c8; }
+      .tsu-big { font-size: 52px; font-weight: bold; line-height: 1.2; color: #ffffff; }
+      .tsu-ja { font-size: 34px; color: #eaf1ff; margin-top: 4px; }
+      .tsu-class { font-size: 64px; font-weight: bold; color: #ffd9d4; line-height: 1.15; margin-top: 6px; }
+      .tsu-arrive { font-size: 40px; color: #ffffff; margin-top: 8px; }
+      .tsu-count { font-size: 120px; font-weight: bold; line-height: 1.1; color: #ffffff; }
+      .tsu-guide { font-size: 44px; font-weight: bold; color: #ffffff; line-height: 1.3; margin-top: 8px; }
+      .tsu-note { font-size: 22px; color: #eaf1ff; margin-top: 10px; }
+
+      /* ---------- SOS ---------- */
+      .sos {
+        background-color: #a31212;
+        border: 4px solid #f4d97b;
+        border-radius: 16px;
+        margin-top: 22px;
+        padding: 22px 24px 26px 24px;
+        text-align: center;
+      }
+      .sos h2 { margin: 0; font-size: 36px; letter-spacing: 3px; color: #f4d97b; }
+      .sos-nums { font-size: 76px; font-weight: bold; line-height: 1.25; color: #ffffff; margin-top: 8px; }
+      .sos-ja { font-size: 34px; color: #ffe9e6; margin-top: 4px; }
+      .sos-call { font-size: 40px; font-weight: bold; color: #ffffff; margin-top: 16px; line-height: 1.3; }
+      .sos-call .jp { color: #f4d97b; }
+
+      .foot { text-align: center; font-size: 20px; color: #8fa3c8; margin-top: 20px; }
+
+      /* ---------- Smaller screens (phones, portrait) ---------- */
+      @media (max-width: 700px) {
+        .mast-title { font-size: 30px; }
+        .mast-sub { font-size: 19px; }
+        .shield { width: 52px; height: 62px; margin-right: 12px; }
+        .shield span { font-size: 21px; line-height: 55px; }
+        .clock { font-size: 104px; }
+        .clock .sec { font-size: 38px; }
+        .date-en { font-size: 26px; }
+        .date-ja { font-size: 22px; }
+        .wx-temp { font-size: 104px; margin-right: 18px; }
+        .wx-cond { font-size: 36px; }
+        .wx-cond-ja { font-size: 26px; }
+        .wx-cell .val { font-size: 36px; }
+        .tsu-big { font-size: 38px; }
+        .tsu-ja { font-size: 27px; }
+        .tsu-class { font-size: 46px; }
+        .tsu-arrive { font-size: 30px; }
+        .tsu-count { font-size: 84px; }
+        .tsu-guide { font-size: 34px; }
+        .sos-nums { font-size: 50px; }
+        .sos-call { font-size: 31px; }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+
+      <div class="masthead">
+        <div class="shield"><span>SG</span></div>
+        <div>
+          <div class="mast-title">SAFEWAY GUARDIAN STATION</div>
+          <div class="mast-sub">セーフウェイ・ガーディアン・ステーション</div>
+        </div>
+      </div>
+
+      <div class="clockbox">
+        <div class="clock"><span id="clockHM">--:--</span><span class="sec" id="clockSec">:--</span></div>
+        <div class="date-en" id="dateEn">Loading date…</div>
+        <div class="date-ja" id="dateJa"></div>
+      </div>
+
+      <div class="tsunami calm" id="tsuBox">
+        <div class="tsu-big" id="tsuBig">🌊 CHECKING TSUNAMI STATUS — JMA</div>
+        <div class="tsu-ja" id="tsuJa">津波情報を確認しています — 気象庁</div>
+        <div class="tsu-class" id="tsuClass" style="display:none"><span id="tsuClassEn"></span><br /><span id="tsuClassJa"></span></div>
+        <div class="tsu-arrive" id="tsuArrive" style="display:none"></div>
+        <div class="tsu-count" id="tsuCount" style="display:none"></div>
+        <div class="tsu-guide" id="tsuGuide" style="display:none"></div>
+        <div class="tsu-note" id="tsuNote"></div>
+      </div>
+
+      <div class="panel">
+        <h2>ASAKA CITY WEATHER</h2>
+        <div class="h2-ja">朝霞市の天気（埼玉県）</div>
+        <div id="wxBody">
+          <div class="wx-fail" id="wxLoading">Loading weather… 天気を読み込んでいます…</div>
+        </div>
+        <div id="wxFail" class="wx-fail" style="display:none">Weather unavailable — check the sky and JMA<br />天気情報を取得できません — 空と気象庁を確認してください</div>
+        <div class="wx-note" id="wxNote"></div>
+      </div>
+
+      <div class="sos">
+        <h2>SOS — EMERGENCY 緊急</h2>
+        <div class="sos-nums">POLICE 110<br />FIRE / AMBULANCE 119</div>
+        <div class="sos-ja">警察 110 ・ 消防／救急 119</div>
+        <div class="sos-call">In danger: call out loudly — <span class="jp">TASUKETE!</span><br />危険なときは大きな声で「助けて！」</div>
+      </div>
+
+      <div class="foot">Weather: Open-Meteo ・ Tsunami: Japan Meteorological Agency (JMA) 気象庁</div>
+
+    </div>
+
+    <script>
+      /* SG GUARDIAN STATION — plain ES5 for old browsers (iOS 12 Safari).
+         var + function + string concatenation only. XHR only. */
+
+      function pad2(n) {
+        if (n < 10) { return "0" + n; }
+        return "" + n;
+      }
+      function el(id) { return document.getElementById(id); }
+
+      /* ================= CLOCK ================= */
+      var DAYS_EN = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
+      var DAYS_JA = ["日曜日", "月曜日", "火曜日", "水曜日", "木曜日", "金曜日", "土曜日"];
+      var MONTHS_EN = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
+
+      function tickClock() {
+        var now = new Date();
+        el("clockHM").innerHTML = pad2(now.getHours()) + ":" + pad2(now.getMinutes());
+        el("clockSec").innerHTML = ":" + pad2(now.getSeconds());
+        el("dateEn").innerHTML = DAYS_EN[now.getDay()] + ", " + MONTHS_EN[now.getMonth()] + " " + now.getDate() + ", " + now.getFullYear();
+        el("dateJa").innerHTML = now.getFullYear() + "年" + (now.getMonth() + 1) + "月" + now.getDate() + "日（" + DAYS_JA[now.getDay()] + "）";
+        tickCountdown(now.getTime());
+      }
+
+      /* ================= WEATHER (Open-Meteo) ================= */
+      var WX_URL = "https://api.open-meteo.com/v1/forecast?latitude=35.7973&longitude=139.5939&current=temperature_2m,weather_code,wind_speed_10m&daily=temperature_2m_max,temperature_2m_min&timezone=Asia%2FTokyo";
+
+      function wxWords(code) {
+        if (code === 0) { return ["Clear sky", "快晴"]; }
+        if (code === 1) { return ["Mainly clear", "晴れ"]; }
+        if (code === 2) { return ["Partly cloudy", "晴れ時々くもり"]; }
+        if (code === 3) { return ["Overcast", "くもり"]; }
+        if (code === 45 || code === 48) { return ["Fog", "霧"]; }
+        if (code === 51 || code === 53 || code === 55) { return ["Drizzle", "霧雨"]; }
+        if (code === 56 || code === 57) { return ["Freezing drizzle", "着氷性の霧雨"]; }
+        if (code === 61) { return ["Light rain", "弱い雨"]; }
+        if (code === 63) { return ["Rain", "雨"]; }
+        if (code === 65) { return ["Heavy rain", "強い雨"]; }
+        if (code === 66 || code === 67) { return ["Freezing rain", "着氷性の雨"]; }
+        if (code === 71) { return ["Light snow", "弱い雪"]; }
+        if (code === 73) { return ["Snow", "雪"]; }
+        if (code === 75) { return ["Heavy snow", "大雪"]; }
+        if (code === 77) { return ["Snow grains", "雪あられ"]; }
+        if (code === 80) { return ["Light rain showers", "弱いにわか雨"]; }
+        if (code === 81) { return ["Rain showers", "にわか雨"]; }
+        if (code === 82) { return ["Violent rain showers", "激しいにわか雨"]; }
+        if (code === 85 || code === 86) { return ["Snow showers", "にわか雪"]; }
+        if (code === 95) { return ["Thunderstorm", "雷雨"]; }
+        if (code === 96 || code === 99) { return ["Thunderstorm with hail", "ひょうを伴う雷雨"]; }
+        return ["—", "—"];
+      }
+
+      function wxFail() {
+        el("wxBody").style.display = "none";
+        el("wxFail").style.display = "block";
+      }
+
+      function loadWeather() {
+        var xhr = new XMLHttpRequest();
+        xhr.open("GET", WX_URL, true);
+        xhr.timeout = 30000;
+        xhr.onreadystatechange = function () {
+          if (xhr.readyState !== 4) { return; }
+          if (xhr.status !== 200) { wxFail(); return; }
+          var data = null;
+          try { data = JSON.parse(xhr.responseText); } catch (e) { data = null; }
+          if (!data || !data.current || !data.daily) { wxFail(); return; }
+          var cur = data.current;
+          var words = wxWords(cur.weather_code);
+          var temp = Math.round(cur.temperature_2m);
+          var hi = Math.round(data.daily.temperature_2m_max[0]);
+          var lo = Math.round(data.daily.temperature_2m_min[0]);
+          var wind = Math.round(cur.wind_speed_10m);
+          var html = "";
+          html += '<div class="wx-main">';
+          html += '<div class="wx-temp">' + temp + '°C</div>';
+          html += '<div><div class="wx-cond">' + words[0] + '</div>';
+          html += '<div class="wx-cond-ja">' + words[1] + '</div></div>';
+          html += '</div>';
+          html += '<div class="wx-row">';
+          html += '<div class="wx-cell"><div class="lab">HIGH 最高</div><div class="val">' + hi + '°C</div></div>';
+          html += '<div class="wx-cell"><div class="lab">LOW 最低</div><div class="val">' + lo + '°C</div></div>';
+          html += '<div class="wx-cell"><div class="lab">WIND 風速</div><div class="val">' + wind + ' km/h</div></div>';
+          html += '</div>';
+          el("wxBody").innerHTML = html;
+          el("wxBody").style.display = "block";
+          el("wxFail").style.display = "none";
+          var t = new Date();
+          el("wxNote").innerHTML = "Updated " + pad2(t.getHours()) + ":" + pad2(t.getMinutes()) + " ・ 更新 " + pad2(t.getHours()) + "時" + pad2(t.getMinutes()) + "分";
+        };
+        xhr.onerror = function () { wxFail(); };
+        xhr.ontimeout = function () { wxFail(); };
+        try { xhr.send(); } catch (e) { wxFail(); }
+      }
+
+      /* ================= TSUNAMI (JMA) ================= */
+      var JMA_FEED = "https://www.data.jma.go.jp/developer/xml/feed/eqvol.xml";
+      var AREA_A = "東京湾内湾";
+      var AREA_B = "相模湾・三浦半島";
+      var tsuState = "checking";   /* checking | calm | warn | unknown */
+      var tsuArrivalMs = 0;
+      var tsuClassEn = "";
+      var tsuClassJa = "";
+
+      function nodeText(node, tag) {
+        var list = node.getElementsByTagName(tag);
+        if (list.length > 0 && list[0].firstChild) { return list[0].firstChild.nodeValue || ""; }
+        return "";
+      }
+
+      function showCalm() {
+        tsuState = "calm";
+        tsuArrivalMs = 0;
+        var box = el("tsuBox");
+        box.className = "tsunami calm";
+        el("tsuBig").innerHTML = "🌊 NO TSUNAMI WARNING — JMA";
+        el("tsuJa").innerHTML = "津波警報はありません — 気象庁";
+        el("tsuClass").style.display = "none";
+        el("tsuArrive").style.display = "none";
+        el("tsuCount").style.display = "none";
+        el("tsuGuide").style.display = "none";
+        var t = new Date();
+        el("tsuNote").innerHTML = "Watching Tokyo Bay &amp; Sagami Bay ・ Checked " + pad2(t.getHours()) + ":" + pad2(t.getMinutes()) + " ・ 東京湾内湾と相模湾・三浦半島を監視中";
+      }
+
+      function showUnknown() {
+        tsuState = "unknown";
+        tsuArrivalMs = 0;
+        var box = el("tsuBox");
+        box.className = "tsunami unknown";
+        el("tsuBig").innerHTML = "Tsunami information unavailable — stay alert";
+        el("tsuJa").innerHTML = "津波情報を取得できません — 引き続き注意してください";
+        el("tsuClass").style.display = "none";
+        el("tsuArrive").style.display = "none";
+        el("tsuCount").style.display = "none";
+        el("tsuGuide").style.display = "none";
+        el("tsuNote").innerHTML = "Will retry automatically ・ 自動で再確認します";
+      }
+
+      function showWarning() {
+        tsuState = "warn";
+        var box = el("tsuBox");
+        box.className = "tsunami warn";
+        el("tsuBig").innerHTML = "🌊 TSUNAMI — MOVE TO HIGH GROUND NOW";
+        el("tsuJa").innerHTML = "津波 — 今すぐ高い所へ避難してください";
+        var c = el("tsuClass");
+        c.style.display = "block";
+        el("tsuClassEn").textContent = tsuClassEn;
+        el("tsuClassJa").textContent = tsuClassJa;
+        var a = el("tsuArrive");
+        if (tsuArrivalMs > 0) {
+          var d = new Date(tsuArrivalMs);
+          a.style.display = "block";
+          a.innerHTML = "Earliest arrival 到達予想: " + pad2(d.getHours()) + ":" + pad2(d.getMinutes());
+          el("tsuCount").style.display = "block";
+        } else {
+          a.style.display = "none";
+          el("tsuCount").style.display = "none";
+          el("tsuGuide").style.display = "block";
+          el("tsuGuide").innerHTML = "STAY ON HIGH GROUND<br />津波がおさまるまで高い所にいてください";
+        }
+        el("tsuNote").innerHTML = "Official JMA information ・ 気象庁の公式情報です";
+        tickCountdown(new Date().getTime());
+      }
+
+      function tickCountdown(nowMs) {
+        if (tsuState !== "warn") { return; }
+        var countEl = el("tsuCount");
+        var guideEl = el("tsuGuide");
+        if (tsuArrivalMs <= 0) { return; }
+        var diff = tsuArrivalMs - nowMs;
+        if (diff > 0) {
+          guideEl.style.display = "none";
+          countEl.style.display = "block";
+          var totalSec = Math.floor(diff / 1000);
+          var h = Math.floor(totalSec / 3600);
+          var m = Math.floor((totalSec - h * 3600) / 60);
+          var s = totalSec - h * 3600 - m * 60;
+          if (h > 0) {
+            countEl.innerHTML = h + ":" + pad2(m) + ":" + pad2(s);
+          } else {
+            countEl.innerHTML = pad2(m) + ":" + pad2(s);
+          }
+        } else {
+          countEl.style.display = "none";
+          guideEl.style.display = "block";
+          guideEl.innerHTML = "ARRIVAL TIME PASSED — STAY ON HIGH GROUND<br />到達時刻を過ぎました — 津波がおさまるまで高い所にいてください";
+        }
+      }
+
+      function classRank(ja) {
+        if (ja.indexOf("大津波警報") >= 0) { return 3; }
+        if (ja.indexOf("津波警報") >= 0) { return 2; }
+        if (ja.indexOf("津波注意報") >= 0) { return 1; }
+        return 0;
+      }
+      function classEn(ja) {
+        if (ja.indexOf("大津波警報") >= 0) { return "MAJOR TSUNAMI WARNING"; }
+        if (ja.indexOf("津波警報") >= 0) { return "TSUNAMI WARNING"; }
+        return "TSUNAMI ADVISORY";
+      }
+
+      /* Read one tsunami bulletin XML.
+         Returns via callback: "active", "calm" (decisive for our areas), or "skip". */
+      function readBulletin(url, done) {
+        var xhr = new XMLHttpRequest();
+        xhr.open("GET", url, true);
+        xhr.timeout = 20000;
+        xhr.onreadystatechange = function () {
+          if (xhr.readyState !== 4) { return; }
+          if (xhr.status !== 200) { done("skip"); return; }
+          var doc = null;
+          try { doc = new DOMParser().parseFromString(xhr.responseText, "text/xml"); } catch (e) { doc = null; }
+          if (!doc) { done("skip"); return; }
+          var fullText = xhr.responseText;
+          var headline = "";
+          var heads = doc.getElementsByTagName("Headline");
+          if (heads.length > 0 && heads[0].firstChild) { headline = heads[0].firstChild.nodeValue || ""; }
+          var titles = doc.getElementsByTagName("Title");
+          var docTitle = "";
+          if (titles.length > 0 && titles[0].firstChild) { docTitle = titles[0].firstChild.nodeValue || ""; }
+          var isCancel = (headline.indexOf("解除") >= 0) || (docTitle.indexOf("解除") >= 0);
+          var mentionsArea = (fullText.indexOf(AREA_A) >= 0) || (fullText.indexOf(AREA_B) >= 0);
+          if (isCancel) {
+            if (mentionsArea) { done("calm"); } else { done("skip"); }
+            return;
+          }
+          var items = doc.getElementsByTagName("Item");
+          var bestRank = 0;
+          var bestJa = "";
+          var bestArrival = 0;
+          var sawOurArea = false;
+          var i, j;
+          for (i = 0; i < items.length; i++) {
+            var item = items[i];
+            var areaName = nodeText(item, "Name");
+            if (areaName !== AREA_A && areaName !== AREA_B) { continue; }
+            /* Within this Item, look for warning kinds and arrival time. */
+            var kinds = item.getElementsByTagName("Kind");
+            var itemRank = 0;
+            var itemJa = "";
+            for (j = 0; j < kinds.length; j++) {
+              var kName = nodeText(kinds[j], "Name");
+              var r = classRank(kName);
+              if (r > itemRank) { itemRank = r; itemJa = kName; }
+            }
+            if (itemRank > 0) {
+              sawOurArea = true;
+              var arrText = nodeText(item, "ArrivalTime");
+              var arrMs = 0;
+              if (arrText) {
+                var parsed = new Date(arrText).getTime();
+                if (!isNaN(parsed)) { arrMs = parsed; }
+              }
+              if (itemRank > bestRank || (itemRank === bestRank && arrMs > 0 && (bestArrival === 0 || arrMs < bestArrival))) {
+                bestRank = itemRank;
+                bestJa = itemJa;
+                bestArrival = arrMs;
+              }
+            } else {
+              /* Our area appears in a forecast item with no warning kind
+                 (e.g. slight sea-level change forecast) — decisive calm. */
+              var cats = item.getElementsByTagName("Category");
+              if (cats.length > 0) { sawOurArea = true; }
+            }
+          }
+          if (bestRank > 0) {
+            tsuClassJa = bestJa;
+            tsuClassEn = classEn(bestJa);
+            tsuArrivalMs = bestArrival;
+            done("active");
+            return;
+          }
+          if (sawOurArea) { done("calm"); return; }
+          done("skip");
+        };
+        xhr.onerror = function () { done("skip"); };
+        xhr.ontimeout = function () { done("skip"); };
+        try { xhr.send(); } catch (e) { done("skip"); }
+      }
+
+      function scanBulletins(urls, idx) {
+        if (idx >= urls.length) {
+          /* Bulletins exist but none speak for our two areas:
+             no warning is in force for Asaka's coasts. */
+          showCalm();
+          return;
+        }
+        readBulletin(urls[idx], function (result) {
+          if (result === "active") { showWarning(); return; }
+          if (result === "calm") { showCalm(); return; }
+          scanBulletins(urls, idx + 1);
+        });
+      }
+
+      function loadTsunami() {
+        var xhr = new XMLHttpRequest();
+        xhr.open("GET", JMA_FEED, true);
+        xhr.timeout = 20000;
+        xhr.onreadystatechange = function () {
+          if (xhr.readyState !== 4) { return; }
+          if (xhr.status !== 200) { showUnknown(); return; }
+          var doc = null;
+          try { doc = new DOMParser().parseFromString(xhr.responseText, "text/xml"); } catch (e) { doc = null; }
+          if (!doc) { showUnknown(); return; }
+          var entries = doc.getElementsByTagName("entry");
+          var urls = [];
+          var i, j;
+          for (i = 0; i < entries.length && urls.length < 6; i++) {
+            var entry = entries[i];
+            var title = nodeText(entry, "title");
+            if (title.indexOf("津波") < 0) { continue; }
+            var links = entry.getElementsByTagName("link");
+            for (j = 0; j < links.length; j++) {
+              var href = links[j].getAttribute("href");
+              if (href) { urls.push(href); break; }
+            }
+          }
+          if (urls.length === 0) {
+            /* No tsunami bulletins in the feed at all — nothing is active. */
+            showCalm();
+            return;
+          }
+          scanBulletins(urls, 0);
+        };
+        xhr.onerror = function () { showUnknown(); };
+        xhr.ontimeout = function () { showUnknown(); };
+        try { xhr.send(); } catch (e) { showUnknown(); }
+      }
+
+      /* ================= START + TIMERS ================= */
+      tickClock();
+      setInterval(tickClock, 1000);
+      loadWeather();
+      setInterval(loadWeather, 15 * 60 * 1000);
+      loadTsunami();
+      setInterval(loadTsunami, 2 * 60 * 1000);
+    </script>
+  </body>
+</html>
